@@ -52,3 +52,11 @@ In-flight task state is separate: it lives in `.claude/state/handoff.md`, writte
 - Schema changes: bump `SCHEMA_VERSION`, add a step in `migrate()`, and add a test that loads the old shape.
 - Re-renders triggered by blur are deferred until pointerup (`scheduleRender`) so the click that caused the blur is not swallowed. Keep inline edits on `change`, not `input`.
 - Tests: `npm test` (unit) and `npm run test:e2e` (Playwright, uses the preinstalled Chromium). Demo data is synthetic; keep it that way.
+
+### Bullet and Interview Builder (added 2026-12-01, hq#1732)
+
+- `coach/` is a third page: templates for resume bullets and interview prep that build a request to paste into any AI. No storage and no network. Logic in `coach/core.js` (pure, unit-tested), rendering in `coach/app.js` with DOM methods only (no `innerHTML`).
+- Behind the `coachBuilder` flag (`coach/flags.js`): default off, on only for preview hosts (localhost, 127.0.0.1, `*.pages.dev`). The off state is the static HTML; the app reveals itself only when the flag is on. A unit test fails if the default flips.
+- The site is on GitHub Pages, which cannot send headers, so the CSP is a `<meta http-equiv>` tag: `default-src 'none'; connect-src 'none'; script-src 'self'; style-src 'self'`. No inline scripts or `style=` attributes on that page; CSS lives in `coach/style.css`. Do not add the newsletter form there: it fetches another origin and would break the policy. `tests/coach.test.mjs` and `tests/e2e/coach.e2e.mjs` hold the policy.
+- Every prompt carries `HONESTY_RULE` (no invented facts, placeholders for missing numbers). Keep it in any new template.
+- `npm run test:e2e` runs every `tests/e2e/*.e2e.mjs` and needs `npm install` once for axe-core. `sendBeacon` returns true even when the CSP refuses it, so the e2e test checks the request log, not the return value.

@@ -27,11 +27,21 @@ workspace/index.html     Job Search Workspace page and styles
 workspace/app.js         workspace interface (rendering and events)
 workspace/core.js        workspace logic: pure functions, no DOM, no network
 workspace/demo.js        synthetic demo candidate (all names and numbers invented)
+coach/                   Bullet and Interview Builder (behind the coachBuilder flag, off in production)
+coach/core.js            templates and prompt assembly: pure functions, no DOM, no network
+coach/flags.js           feature flags: off in production, on for previews
+tests/coach.test.mjs     unit tests for coach/ plus static checks on its CSP
 tests/core.test.mjs      unit tests for core.js
-tests/e2e/               Playwright journey test and a tiny static server
+tests/e2e/               Playwright journey tests (workspace, coach) and a tiny static server
 ```
 
 No build step and no dependencies. `package.json` only names the commands.
+
+## Bullet and Interview Builder (preview only)
+
+`coach/index.html` rewrites resume bullets with six templates (action-result-how, X-Y-Z, challenge-action-result, leadership and scope, career changer, match the job posting) and builds an interview prep pack with five (mock interview, STAR story bank, tell me about yourself, weakness or gap, questions to ask them). It lints each bullet on the device, pulls keywords from a pasted posting, picks likely questions from the posting, writes a STAR worksheet, and can strip emails, phone numbers and links before anything is copied. Its Content-Security-Policy sets `connect-src 'none'`, so the page cannot send anything anywhere.
+
+It sits behind the `coachBuilder` flag in `coach/flags.js`. The flag is off in production (the page shows a "Not open yet" notice and is `noindex`, out of the sitemap and unlinked) and on for previews: `localhost`, `127.0.0.1` and `*.pages.dev`. Production cannot turn it on from the URL; any host can force it off with `?flags=-coachBuilder`. To open it, set the default to `true` and link it from `tool/` and the landing page.
 
 ## Try it locally
 
@@ -46,7 +56,8 @@ The first visit opens on a made-up candidate, Jordan Reyes, partway through a se
 
 ```
 npm test            # unit tests (node --test), no install needed
-npm run test:e2e    # Playwright end-to-end journey; needs Playwright with Chromium
+npm install         # once: axe-core, the only dev dependency, for the accessibility check
+npm run test:e2e    # Playwright end-to-end tests; needs Playwright with Chromium
 ```
 
 A coaching aid, not a guarantee of employment. No finance advice. Not affiliated with any employer.
