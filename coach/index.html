@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Bullet and Interview Builder</title>
+<meta name="description" content="Rewrite resume bullets and build an interview prep pack with ready-made templates. Everything runs in your browser; nothing is saved or sent.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="mc-top"><div class="wrap mc-bar">
+  <a class="mc-mark" href="../" aria-label="Job Coach home">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="26" rx="12" ry="4.2" fill="#d08a2c"/><ellipse cx="16" cy="18.6" rx="8.6" ry="3.8" fill="#cfc8b8"/><ellipse cx="15.4" cy="12" rx="5.6" ry="3.1" fill="#d08a2c"/><ellipse cx="16.2" cy="6.6" rx="3.2" ry="2.3" fill="#2e8c5c"/></svg>
+    <span><b>Mick Cairn</b><small>Job Coach</small></span>
+  </a>
+</div></header>
+
+<main class="wrap" id="main">
+  <header class="intro">
+    <h1>Bullet and Interview Builder</h1>
+    <p class="lede">Pick a template, fill in your own facts, and copy a ready-to-paste request for any AI you already use. <b>Nothing is saved or sent. This page cannot reach the internet: its security policy blocks every connection.</b></p>
+  </header>
+
+  <section id="off" class="notice">
+    <h2>Not open yet</h2>
+    <p>This builder is still being tested. Until it opens, the <a href="../tool/">Quick Job Coach</a> does the same job with fewer templates.</p>
+  </section>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist" aria-label="Builders">
+      <button class="tab" role="tab" id="tab-bullets" aria-controls="bullets" aria-selected="true" data-t="bullets">Resume bullets</button>
+      <button class="tab" role="tab" id="tab-interview" aria-controls="interview" aria-selected="false" tabindex="-1" data-t="interview">Interview prep</button>
+    </div>
+
+    <section class="panel on" id="bullets" role="tabpanel" aria-labelledby="tab-bullets">
+      <div class="form">
+        <fieldset>
+          <legend>Template</legend>
+          <div class="templates" id="b-templates"></div>
+        </fieldset>
+        <label for="b-role">The role you are targeting</label>
+        <input id="b-role" autocomplete="off" placeholder="Operations Manager">
+        <label for="b-bullets">Bullets to improve <span class="hint">(one per line)</span></label>
+        <textarea id="b-bullets" rows="4" placeholder="Responsible for managing the team's schedule and orders."></textarea>
+        <label for="b-metrics">Numbers and facts you can stand behind <span class="hint">(rough is fine)</span></label>
+        <input id="b-metrics" autocomplete="off" placeholder="team of 8; about an afternoon a week saved">
+        <label for="b-posting">Job posting <span class="hint">(optional; used for keywords)</span></label>
+        <textarea id="b-posting" rows="4"></textarea>
+        <label for="b-versions">Versions per bullet</label>
+        <select id="b-versions"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+        <label class="check-row"><input type="checkbox" id="b-strip" checked> Remove contact details (email, phone, links) from the request</label>
+        <button class="btn" type="button" id="b-go">Build the request</button>
+      </div>
+      <div class="out" id="b-out" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="interview" role="tabpanel" aria-labelledby="tab-interview" hidden>
+      <div class="form">
+        <fieldset>
+          <legend>Template</legend>
+          <div class="templates" id="i-templates"></div>
+        </fieldset>
+        <label for="i-role">The role you are interviewing for</label>
+        <input id="i-role" autocomplete="off" placeholder="Customer Success Manager">
+        <label for="i-company">Company <span class="hint">(optional)</span></label>
+        <input id="i-company" autocomplete="off">
+        <label for="i-level">Level <span class="hint">(optional, such as entry, senior, manager)</span></label>
+        <input id="i-level" autocomplete="off">
+        <label for="i-posting">Job posting <span class="hint">(optional; picks the questions)</span></label>
+        <textarea id="i-posting" rows="4"></textarea>
+        <label for="i-strengths">Strengths you want to land</label>
+        <input id="i-strengths" autocomplete="off" placeholder="Calm with upset customers; quick to learn new tools">
+        <label for="i-stories">Story notes <span class="hint">(a few lines about things you have done)</span></label>
+        <textarea id="i-stories" rows="4"></textarea>
+        <label class="check-row"><input type="checkbox" id="i-strip" checked> Remove contact details (email, phone, links) from the request</label>
+        <button class="btn" type="button" id="i-go">Build the prep pack</button>
+      </div>
+      <div class="out" id="i-out" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <footer>Free and private. A coaching aid, not a guarantee of employment. Check every line an AI writes before you use it: it should say only what you did.</footer>
+</main>
+</body>
+</html>
